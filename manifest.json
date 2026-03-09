@@ -1,15 +1,11 @@
 {
 	"$schema": "https://raw.githubusercontent.com/atampy25/simple-mod-framework/main/Mod%20Manager/src/lib/manifest-schema.json",
-	"version": "0.2.0",
+	"version": "1.0.0",
 	"id": "Notex.BagAndTag",
 	"name": "Bag And Tag",
 	"description": "Allows you to put dead NPCs into body bags",
-	"authors": [
-		"Notex"
-	],
-	"contentFolders": [
-		"content"
-	],
+	"authors": ["Notex"],
+	"contentFolders": ["content"],
 	"localisation": {
 		"english": {
 			"UI_TEXT_BUTTON_MOD_BAGANDTAG_BODY_BAG": "Body Bag"

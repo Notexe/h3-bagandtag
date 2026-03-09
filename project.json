@@ -1,1 +1,5 @@
-{"customPaths":["[assembly:/localization/hitman6/conversations/ui/pro/hud.sweetmenutext?/ui_text_button_mod_bagandtag_body_bag.sweetline].pc_sweetline"]}
+{
+	"customPaths": [
+		"[assembly:/localization/hitman6/conversations/ui/pro/hud.sweetmenutext?/ui_text_button_mod_bagandtag_body_bag.sweetline].pc_sweetline"
+	]
+}
