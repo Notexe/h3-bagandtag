@@ -1,0 +1,226 @@
+{
+	"tempHash": "00DDCC74AD917CAA",
+	"tbluHash": "003321F66074B4AB",
+	"patch": [
+		{
+			"AddEntity": [
+				"cafeeb533d3afa55",
+				{
+					"parent": "0594561be5ddfb63",
+					"name": "Bag And Tag",
+					"factory": "[modules:/zentity.class].pc_entitytype",
+					"blueprint": "[modules:/zentity.class].pc_entityblueprint"
+				}
+			]
+		},
+		{
+			"AddEntity": [
+				"cafe4f0bf23cfb5c",
+				{
+					"parent": "cafeeb533d3afa55",
+					"name": "Action",
+					"factory": "[modules:/zhm5action.class].pc_entitytype",
+					"blueprint": "[modules:/zhm5action.class].pc_entityblueprint",
+					"properties": {
+						"m_bVisible": { "type": "bool", "value": true },
+						"m_sDefaultItemName": {
+							"type": "ZString",
+							"value": "Press Button"
+						},
+						"m_sActionName": {
+							"type": "ZString",
+							"value": "use"
+						},
+						"m_bIgnoreCollision": {
+							"type": "bool",
+							"value": true
+						},
+						"m_bRequiresHitmanInFront": {
+							"type": "bool",
+							"value": false
+						},
+						"m_aSubactions": {
+							"type": "TArray<SEntityTemplateReference>",
+							"value": ["cafe3ce4647d97b2"]
+						},
+						"m_bAlwaysDirty": {
+							"type": "bool",
+							"value": false
+						},
+						"m_Object": {
+							"type": "SEntityTemplateReference",
+							"value": "0594561be5ddfb63"
+						},
+						"m_aUIHighlightGeom": {
+							"type": "TArray<SEntityTemplateReference>",
+							"value": []
+						},
+						"m_bWorldAlignPrompt": {
+							"type": "bool",
+							"value": false
+						},
+						"m_bWorldAlignRotateHorizontalOnly": {
+							"type": "bool",
+							"value": false
+						},
+						"m_bRequiresHitmanFacing": {
+							"type": "bool",
+							"value": false
+						},
+						"m_aIgnoreCollisionGeom": {
+							"type": "TArray<SEntityTemplateReference>",
+							"value": []
+						},
+						"m_aNearHeroEnableConditionListeners": {
+							"type": "TArray<SEntityTemplateReference>",
+							"value": []
+						},
+						"m_bIgnoreOcclusionSetup": {
+							"type": "bool",
+							"value": false
+						},
+						"m_rActivateBoxVolume": {
+							"type": "SEntityTemplateReference",
+							"value": null,
+							"postInit": true
+						}
+					}
+				}
+			]
+		},
+		{
+			"AddEntity": [
+				"cafe3ce4647d97b2",
+				{
+					"parent": "cafeeb533d3afa55",
+					"name": "SubAction_BagAndTag",
+					"factory": "[modules:/zsubaction.class].pc_entitytype",
+					"blueprint": "[modules:/zsubaction.class].pc_entityblueprint",
+					"properties": {
+						"m_rPromptTextResource": {
+							"type": "ZRuntimeResourceID",
+							"value": "[assembly:/localization/hitman6/conversations/ui/pro/hud.sweetmenutext?/ui_text_button_mod_bagandtag_body_bag.sweetline].pc_sweetline"
+						},
+						"m_rAnimationNetwork": {
+							"type": "SEntityTemplateReference",
+							"value": "cafebd453cee177a"
+						},
+						"m_eActionType": {
+							"type": "EActionType",
+							"value": "AT_USE_NORMAL"
+						},
+						"m_eInputAction": {
+							"type": "EHM5GameInputFlag",
+							"value": "eGameInputDefault"
+						},
+						"m_bShowPromptInWorld": {
+							"type": "bool",
+							"value": true
+						},
+						"m_Object": {
+							"type": "SEntityTemplateReference",
+							"value": "0594561be5ddfb63"
+						},
+						"m_rContextObjectSpatial": {
+							"type": "SEntityTemplateReference",
+							"value": "0594561be5ddfb63"
+						},
+						"m_bInstinctModeOnly": {
+							"type": "bool",
+							"value": false
+						},
+						"m_rVisibleCondition": {
+							"type": "SEntityTemplateReference",
+							"value": "cafe10e8635c013f"
+						},
+						"m_rUsableCondition": {
+							"type": "SEntityTemplateReference",
+							"value": "cafe10e8635c013f"
+						}
+					},
+					"events": {
+						"Executed": {
+							"BagAndTag": ["cafe7cda0873dd4c"],
+							"MakeBodyKnown": ["cafe7cda0873dd4c"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"AddEntity": [
+				"cafe10e8635c013f",
+				{
+					"parent": "cafeeb533d3afa55",
+					"name": "ActorKeywordCondition",
+					"factory": "[modules:/zactorkeywordcondition.class].pc_entitytype",
+					"blueprint": "[modules:/zactorkeywordcondition.class].pc_entityblueprint",
+					"properties": {
+						"m_rActor": {
+							"type": "SEntityTemplateReference",
+							"value": "0594561be5ddfb63"
+						},
+						"m_rRequirements": {
+							"type": "SEntityTemplateReference",
+							"value": "cafe97f22a554d34",
+							"postInit": true
+						},
+						"m_bSubscribeToKeywordChanges": {
+							"type": "bool",
+							"value": true
+						}
+					}
+				}
+			]
+		},
+		{
+			"AddEntity": [
+				"cafe97f22a554d34",
+				{
+					"parent": "cafeeb533d3afa55",
+					"name": "Keyword_ACTOR_DEAD",
+					"factory": "[assembly:/_pro/design/gamecore/keywords/keywordsactor.template?/keyword_actor_dead.entitytemplate].pc_entitytype",
+					"blueprint": "[assembly:/_pro/design/gamecore/keywords/keywordsactor.template?/keyword_actor_dead.entitytemplate].pc_entityblueprint"
+				}
+			]
+		},
+		{
+			"AddEntity": [
+				"cafe7cda0873dd4c",
+				{
+					"parent": "cafeeb533d3afa55",
+					"name": "ActorProxy",
+					"factory": "[modules:/zactorproxyentity.class].pc_entitytype",
+					"blueprint": "[modules:/zactorproxyentity.class].pc_entityblueprint",
+					"properties": {
+						"m_rActor": {
+							"type": "SEntityTemplateReference",
+							"value": "0594561be5ddfb63"
+						}
+					}
+				}
+			]
+		},
+		{
+			"AddEntity": [
+				"cafebd453cee177a",
+				{
+					"parent": "cafeeb533d3afa55",
+					"name": "ChildNetwork",
+					"factory": "[modules:/zchildnetworkentity.class].pc_entitytype",
+					"blueprint": "[modules:/zchildnetworkentity.class].pc_entityblueprint",
+					"properties": {
+						"m_RuntimeNetworkResourceID": {
+							"type": "ZRuntimeResourceID",
+							"value": {
+								"resource": "[assembly:/animationnetworks/hitman01/tampering/s02_hm_interact_unlocking_outbreak_crate_0cm.aln].pc_rtn",
+								"flag": "9F"
+							}
+						}
+					}
+				}
+			]
+		}
+	],
+	"patchVersion": 6
+}
